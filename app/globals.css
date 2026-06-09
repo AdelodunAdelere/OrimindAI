@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
+/* ─── Design tokens — monochrome black-and-white ────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* font aliases */
+  --font-bricolage: var(--font-sora);
+  --font-instrument: var(--font-hanken);
+
+  /* canvas — near-black neutrals */
+  --canvas:        #08080A;
+  --canvas-2:      #0E0E10;
+  --surface:       #141417;
+  --surface-2:     #1C1C20;
+
+  /* text */
+  --text-primary:  #F5F5F7;
+  --text-muted:    #A0A0A8;
+  --text-faint:    #6A6A72;
+
+  /* accent — white / silver */
+  --accent:        #FFFFFF;
+  --accent-2:      #C4C8CE;
+  --accent-bright: #F5F5F7;
+  --accent-deep:   #505058;
+  --on-accent:     #08080A;
+
+  /* CTA gradient — cyan → teal → green (buttons only — the sole colored element) */
+  --cta-from: #22D3EE;
+  --cta-mid:  #5EEAD4;
+  --cta-to:   #3FE0A2;
+
+  /* state colors */
+  --state-chaos:   #8C8C96;
+  --state-order:   #FFFFFF;
+
+  /* lines & borders */
+  --hairline:        rgba(255, 255, 255, 0.10);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --border:          rgba(255, 255, 255, 0.12);
+
+  /* glows — soft white */
+  --glow-gold:   radial-gradient(60% 60% at 50% -10%, rgba(255,255,255,0.10), transparent 70%);
+  --glow-green:  radial-gradient(60% 60% at 50% 0%,  rgba(255,255,255,0.10), transparent 70%);
+  --glow-node:   radial-gradient(circle, rgba(255,255,255,0.20), transparent 60%);
+  --shadow-card: 0 24px 70px rgba(0,0,0,0.70), 0 0 0 1px var(--border) inset;
+  --shadow-glow: 0 0 40px rgba(255,255,255,0.10);
+
+  /* radii */
+  --r-sm:   12px;
+  --r:      18px;
+  --r-lg:   26px;
+  --r-xl:   32px;
+  --r-pill: 999px;
 }
 
+/* ─── Tailwind v4 theme mapping ─────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas:        var(--canvas);
+  --color-canvas-2:      var(--canvas-2);
+  --color-surface:       var(--surface);
+  --color-surface-2:     var(--surface-2);
+  --color-border:        var(--border);
+  --color-accent:        var(--accent);
+  --color-accent-2:      var(--accent-2);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep:   var(--accent-deep);
+  --color-on-accent:     var(--on-accent);
+  --color-primary:       var(--text-primary);
+  --color-muted:         var(--text-muted);
+  --color-faint:         var(--text-faint);
+  --color-chaos:         var(--state-chaos);
+  --color-ordered:       var(--state-order);
+
+  --font-display: var(--font-sora), sans-serif;
+  --font-body:    var(--font-hanken), sans-serif;
+  --font-code:    var(--font-jetbrains), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-hanken), sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Grid background motif ─────────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    repeating-linear-gradient(90deg, var(--hairline) 0, var(--hairline) 1px, transparent 1px, transparent 100px),
+    repeating-linear-gradient(0deg, var(--hairline) 0, var(--hairline) 1px, transparent 1px, transparent 100px);
+}
+
+/* ─── Gradient text — silver sheen ──────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(100deg, #FFFFFF, #9AA0A6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── CTA gradient button — white → silver ───────────────────────────────── */
+.cta-gradient {
+  background: linear-gradient(95deg, var(--cta-from), var(--cta-mid), var(--cta-to));
+}
+
+/* ─── Glass card ─────────────────────────────────────────────────────────── */
+.glass-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Topographic corner texture ────────────────────────────────────────── */
+.topo-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='30' y='5' width='80' height='80' rx='6' stroke='%23FFFFFF' stroke-width='1'/%3E%3Crect x='45' y='20' width='65' height='65' rx='6' stroke='%23FFFFFF' stroke-width='1'/%3E%3Crect x='60' y='35' width='50' height='50' rx='6' stroke='%23FFFFFF' stroke-width='1'/%3E%3Crect x='75' y='50' width='35' height='35' rx='6' stroke='%23FFFFFF' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+/* ─── Particle field ────────────────────────────────────────────────────── */
+.particle-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.18) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 65%, rgba(255,255,255,0.12) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 45%, rgba(255,255,255,0.22) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 80%, rgba(255,255,255,0.12) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.16) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.10) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.10) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.20) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 88%, rgba(255,255,255,0.12) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 25% 42%, rgba(196,200,206,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 62% 62%, rgba(255,255,255,0.10) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 55%, rgba(255,255,255,0.16) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 35%, rgba(255,255,255,0.10) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 48% 95%, rgba(255,255,255,0.16) 0%, transparent 100%);
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sora), sans-serif;
+  text-wrap: balance;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.mono-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.mono-label--accent {
+  color: var(--accent);
+}
+
+/* ─── Focus ring ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(255,255,255,0.6);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
